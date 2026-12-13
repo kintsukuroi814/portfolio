@@ -1,245 +1,154 @@
-/* ============================================
-   KINTSUKUROI — Portfolio JS
-   ============================================ */
-
+/* KINTSUKUROI — Portfolio JS */
 (function () {
   'use strict';
-
-  // ---- THEME TOGGLE ----
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const html = document.documentElement;
-  const toggleBtn = document.querySelector('[data-theme-toggle]');
 
-  let currentTheme = 'dark';
-  html.setAttribute('data-theme', currentTheme);
-
-  function setThemeIcon(theme) {
-    if (!toggleBtn) return;
-    if (theme === 'dark') {
-      toggleBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>`;
-      toggleBtn.setAttribute('aria-label', 'Switch to light mode');
-    } else {
-      toggleBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
-      toggleBtn.setAttribute('aria-label', 'Switch to dark mode');
-    }
+  // ---- THEME ----
+  const toggle = $('#theme-toggle');
+  const icons = {
+    dark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M4.2 4.2 6 6M18 18l1.8 1.8M1.5 12H4M20 12h2.5M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>',
+    light: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>'
+  };
+  let theme = 'dark';
+  try { theme = localStorage.getItem('kk-theme') || 'dark'; } catch (e) {}
+  function applyTheme(t) {
+    theme = t; html.setAttribute('data-theme', t);
+    toggle.innerHTML = icons[t];
+    toggle.setAttribute('aria-label', t === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+    const m = $('meta[name="theme-color"]'); if (m) m.content = t === 'dark' ? '#0b0a09' : '#f3efe7';
+    try { localStorage.setItem('kk-theme', t); } catch (e) {}
   }
+  applyTheme(theme);
+  toggle.addEventListener('click', () => applyTheme(theme === 'dark' ? 'light' : 'dark'));
 
-  setThemeIcon(currentTheme);
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-      html.setAttribute('data-theme', currentTheme);
-      setThemeIcon(currentTheme);
-    });
+  // ---- HEADER + PROGRESS ----
+  const header = $('#header'), progress = $('#progress');
+  let lastY = 0, ticking = false;
+  function onScroll() {
+    const y = window.scrollY, max = document.documentElement.scrollHeight - innerHeight;
+    header.classList.toggle('header--scrolled', y > 60);
+    header.classList.toggle('header--hidden', y > lastY && y > 300 && !mobileNav.classList.contains('open'));
+    progress.style.transform = 'scaleX(' + (max > 0 ? y / max : 0) + ')';
+    lastY = Math.max(0, y); ticking = false;
   }
-
-  // ---- HEADER SCROLL BEHAVIOUR ----
-  const header = document.getElementById('header');
-  let lastScroll = 0;
-  window.addEventListener('scroll', () => {
-    const current = window.scrollY;
-    if (current > 60) header.classList.add('header--scrolled');
-    else header.classList.remove('header--scrolled');
-    if (current > lastScroll && current > 200) header.classList.add('header--hidden');
-    else header.classList.remove('header--hidden');
-    lastScroll = Math.max(0, current);
-  }, { passive: true });
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
 
   // ---- MOBILE NAV ----
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobile-nav');
-  if (hamburger && mobileNav) {
-    hamburger.addEventListener('click', () => {
-      const isOpen = hamburger.classList.toggle('open');
-      mobileNav.classList.toggle('open', isOpen);
-      hamburger.setAttribute('aria-expanded', isOpen);
-      mobileNav.setAttribute('aria-hidden', !isOpen);
-    });
-    mobileNav.querySelectorAll('.mobile-nav-link').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileNav.classList.remove('open');
-        hamburger.setAttribute('aria-expanded', false);
-        mobileNav.setAttribute('aria-hidden', true);
-      });
-    });
+  const burger = $('#hamburger'), mobileNav = $('#mobile-nav');
+  function closeNav() { burger.classList.remove('open'); mobileNav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); mobileNav.setAttribute('aria-hidden', 'true'); }
+  burger.addEventListener('click', () => {
+    const o = burger.classList.toggle('open'); mobileNav.classList.toggle('open', o);
+    burger.setAttribute('aria-expanded', o); mobileNav.setAttribute('aria-hidden', !o);
+  });
+  $$('.mobile-nav-link').forEach(l => l.addEventListener('click', closeNav));
+
+  // ---- HERO SLIDESHOW ----
+  const slides = $$('.slide'), heroNo = $('#hero-no'), heroTitle = $('#hero-title');
+  let si = 0;
+  function showSlide(i) {
+    slides.forEach((s, k) => { s.classList.remove('active'); });
+    void slides[i].offsetWidth; // restart Ken Burns
+    slides[i].classList.add('active');
+    heroNo.textContent = String(i + 1).padStart(2, '0');
+    heroTitle.textContent = slides[i].dataset.title;
+  }
+  showSlide(0);
+  if (slides.length > 1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setInterval(() => { si = (si + 1) % slides.length; showSlide(si); }, 7000);
   }
 
-  // ---- HERO FADE IN ----
-  const fadeItems = document.querySelectorAll('.fade-in');
-  fadeItems.forEach((el, i) => {
-    el.setAttribute('data-animate', '');
-    setTimeout(() => el.classList.add('visible'), 200 + i * 150);
-  });
+  // ---- REVEAL ON SCROLL ----
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: .12, rootMargin: '0px 0px -6% 0px' });
+  $$('.reveal').forEach(el => io.observe(el));
 
-  // ---- ALL 72 PHOTOS ----
-  const BASE = 'https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/';
-  const photos = [
-    // I — Identity
-    { src: BASE + 'Kint%20Sugi.jpg', title: 'Kint Sugi' },
-    { src: BASE + 'Know%20thyself.jpg', title: 'Know Thyself' },
-    { src: BASE + 'Inner%20world.jpeg', title: 'Inner World' },
-    { src: BASE + 'Epiphany.jpg', title: 'Epiphany' },
-    { src: BASE + 'Ars%20Longa.jpg', title: 'Ars Longa' },
-    { src: BASE + 'Memento%20Mori.jpg', title: 'Memento Mori' },
-    // II — Light
-    { src: BASE + 'Illuminate.jpg', title: 'Illuminate' },
-    { src: BASE + 'Follow%20the%20sun.JPG', title: 'Follow the Sun' },
-    { src: BASE + 'Time%20for%20lights.jpg', title: 'Time for Lights' },
-    { src: BASE + 'Glimpse.jpg', title: 'Glimpse' },
-    { src: BASE + 'Beautiful%20edge.jpg', title: 'Beautiful Edge' },
-    { src: BASE + 'Phoenix.JPG', title: 'Phoenix' },
-    // III — Connection
-    { src: BASE + 'Embrace.jpg', title: 'Embrace' },
-    { src: BASE + 'Just%20us.jpg', title: 'Just Us' },
-    { src: BASE + 'Hello%20stranger.jpg', title: 'Hello Stranger' },
-    { src: BASE + 'Nuria%20Godvera.jpeg', title: 'Nuria Godvera' },
-    { src: BASE + 'Michelle.jpg', title: 'Michelle' },
-    { src: BASE + 'Bike%20Polo%20-%20Charmed.jpg', title: 'Bike Polo — Charmed' },
-    // IV — Solitude
-    { src: BASE + 'Solitude.jpeg', title: 'Solitude' },
-    { src: BASE + 'silent.jpg', title: 'Silent' },
-    { src: BASE + 'Dark%20corners.jpg', title: 'Dark Corners' },
-    { src: BASE + 'In%20between.jpg', title: 'In Between' },
-    { src: BASE + 'Dida.jpg', title: 'Dida' },
-    { src: BASE + 'Wisdom.jpg', title: 'Wisdom' },
-    // V — Body & Existence
-    { src: BASE + 'Dead%20skin.jpg', title: 'Dead Skin' },
-    { src: BASE + 'Hold%20on%20to%20yourself.jpeg', title: 'Hold On to Yourself' },
-    { src: BASE + 'Burnout.jpeg', title: 'Burnout' },
-    { src: BASE + 'Out%20of%20the%20comfort%20zone.jpg', title: 'Out of the Comfort Zone' },
-    { src: BASE + 'Ambition.jpg', title: 'Ambition' },
-    { src: BASE + 'Beauty.jpg', title: 'Beauty' },
-    { src: BASE + 'Your%20Path.jpeg', title: 'Your Path' },
-    // VI — Sound & Rhythm
-    { src: BASE + 'Drummer.JPG', title: 'Drummer' },
-    { src: BASE + 'Sleeping%20piano.jpg', title: 'Sleeping Piano' },
-    { src: BASE + 'Strings%20of%20sanity.jpg', title: 'Strings of Sanity' },
-    { src: BASE + 'Rocket%20Man.jpeg', title: 'Rocket Man' },
-    { src: BASE + 'Furaj%20Bajk.JPG', title: 'Furaj Bajk' },
-    // VII — City & Street
-    { src: BASE + 'Street.JPG', title: 'Street' },
-    { src: BASE + 'Maribor%20-%20Lent%20in%20winter.jpg', title: 'Maribor — Lent in Winter' },
-    { src: BASE + 'On%20the%20go.JPG', title: 'On the Go' },
-    { src: BASE + 'Slow%20grind.jpg', title: 'Slow Grind' },
-    { src: BASE + 'Festina%20Lente.JPG', title: 'Festina Lente' },
-    { src: BASE + 'Lindau.jpg', title: 'Lindau' },
-    { src: BASE + 'Neue%20Wache.jpeg', title: 'Neue Wache' },
-    { src: BASE + 'Notausgang.jpeg', title: 'Notausgang' },
-    { src: BASE + 'Topographie%20des%20Terrors.jpeg', title: 'Topographie des Terrors' },
-    { src: BASE + 'Genocide%20memorial%20-%20Berlin.jpeg', title: 'Genocide Memorial — Berlin' },
-    { src: BASE + 'Structure.jpg', title: 'Structure' },
-    { src: BASE + 'Compass.jpg', title: 'Compass' },
-    { src: BASE + 'Discipulus.jpeg', title: 'Discipulus' },
-    // VIII — Nature & Space
-    { src: BASE + 'Portal.jpg', title: 'Portal' },
-    { src: BASE + 'Frozen%20in%20time.jpg', title: 'Frozen in Time' },
-    { src: BASE + 'Center%20of%20gravity.jpg', title: 'Center of Gravity' },
-    { src: BASE + 'Going%20up.jpg', title: 'Going Up' },
-    // IX — Objects & Machines
-    { src: BASE + 'Mustang.jpg', title: 'Mustang' },
-    { src: BASE + 'NSB.jpg', title: 'NSB' },
-    { src: BASE + 'Mesh.jpg', title: 'Mesh' },
-    { src: BASE + 'Desceptor.jpg', title: 'Desceptor' },
-    // X — Power & Freedom
-    { src: BASE + 'Power%20of%20freedom.jpg', title: 'Power of Freedom' },
-    { src: BASE + 'Strive.jpg', title: 'Strive' },
-    { src: BASE + 'Carpe%20diem.jpg', title: 'Carpe Diem' },
-    { src: BASE + 'Lucky%20shot.jpg', title: 'Lucky Shot' },
-    { src: BASE + 'Victory.JPG', title: 'Victory' },
-    // XI — Loss & Letting Go
-    { src: BASE + 'Missing%20piece.jpg', title: 'Missing Piece' },
-    { src: BASE + 'Let%20go.jpg', title: 'Let Go' },
-    { src: BASE + 'Bureaucracy.jpg', title: 'Bureaucracy' },
-    { src: BASE + 'Medo.jpg', title: 'Medo' },
-    { src: BASE + 'Final%20line%20of%20a%20chapter.jpg', title: 'Final Line of a Chapter' },
-    // XII — Time
-    { src: BASE + 'Set%20your%20life%20on%20fire.%20Seek%20those%20who%20fan%20your%20flames.jpg', title: 'Set Your Life on Fire' },
-    { src: BASE + 'The%20time%20is%20now.jpg', title: 'The Time Is Now' },
-    { src: BASE + 'Timing%20is%20everything.jpg', title: 'Timing Is Everything' },
-    { src: BASE + "When%20the%20rich%20wage%20war%20it's%20the%20poor%20who%20die.jpg", title: 'When the Rich Wage War…' },
-    { src: BASE + 'Valentina.jpg', title: 'Valentina' },
-  ];
+  const grid = $('#grid'), items = $$('.item', grid);
+  let stagger = 0;
+  const gio = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target.style.transitionDelay = (i * 70) + 'ms';
+      e.target.classList.add('in'); gio.unobserve(e.target);
+      setTimeout(() => { e.target.style.transitionDelay = ''; }, 1400);
+    });
+  }, { threshold: .08, rootMargin: '0px 0px -4% 0px' });
+  items.forEach(el => gio.observe(el));
+
+  // ---- FILTERS ----
+  const count = $('#shown-count');
+  $$('.filter').forEach(btn => btn.addEventListener('click', () => {
+    $$('.filter').forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-selected', b === btn); });
+    const f = btn.dataset.filter;
+    grid.classList.add('filtering');
+    setTimeout(() => {
+      let n = 0;
+      items.forEach(it => {
+        const show = f === 'all' || it.dataset.kind === f;
+        it.classList.toggle('hide', !show); if (show) n++;
+      });
+      count.textContent = n;
+      grid.classList.remove('filtering');
+      items.forEach((it, i) => { it.classList.add('in'); });
+    }, 350);
+  }));
 
   // ---- LIGHTBOX ----
-  const lightbox = document.getElementById('lightbox');
-  const lbImg = document.getElementById('lightbox-img');
-  const lbTitle = document.getElementById('lightbox-title');
-  const lbCounter = document.getElementById('lightbox-counter');
-  const lbClose = document.getElementById('lightbox-close');
-  const lbPrev = document.getElementById('lightbox-prev');
-  const lbNext = document.getElementById('lightbox-next');
-  const lbBackdrop = document.getElementById('lightbox-backdrop');
-
-  let currentIndex = 0;
-  let isOpen = false;
-
-  function openLightbox(index) {
-    currentIndex = ((index % photos.length) + photos.length) % photos.length;
-    const photo = photos[currentIndex];
-    lbImg.src = photo.src;
-    lbImg.alt = photo.title;
-    lbTitle.textContent = photo.title;
-    lbCounter.textContent = `${currentIndex + 1} / ${photos.length}`;
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', false);
+  const lb = $('#lightbox'), lbImg = $('#lightbox-img'), lbTitle = $('#lightbox-title'), lbCount = $('#lightbox-counter');
+  let list = [], cur = 0, open = false, lastFocus = null;
+  const visible = () => items.filter(i => !i.classList.contains('hide'));
+  function setPhoto(i, animate) {
+    cur = (i + list.length) % list.length;
+    const it = list[cur];
+    const apply = () => {
+      lbImg.src = it.dataset.full; lbImg.alt = it.dataset.title;
+      lbTitle.textContent = it.dataset.title;
+      lbCount.textContent = String(cur + 1).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
+      lbImg.classList.remove('swap');
+    };
+    if (animate) { lbImg.classList.add('swap'); setTimeout(apply, 220); } else apply();
+    [1, -1].forEach(d => { const n = list[(cur + d + list.length) % list.length]; if (n) new Image().src = n.dataset.full; });
+    history.replaceState(null, '', '#' + it.dataset.slug);
+  }
+  function openLb(item) {
+    list = visible(); lastFocus = document.activeElement; open = true;
+    lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    isOpen = true;
-    lbClose.focus();
+    setPhoto(list.indexOf(item), false); $('#lightbox-close').focus({ preventScroll: true });
   }
-
-  function closeLightbox() {
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', true);
+  function closeLb() {
+    open = false; lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    isOpen = false;
+    history.replaceState(null, '', location.pathname + location.search);
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
   }
-
-  function navigate(dir) {
-    currentIndex = ((currentIndex + dir + photos.length) % photos.length);
-    const photo = photos[currentIndex];
-    lbImg.style.opacity = '0';
-    lbImg.style.transition = 'opacity 0.18s ease';
-    setTimeout(() => {
-      lbImg.src = photo.src;
-      lbImg.alt = photo.title;
-      lbTitle.textContent = photo.title;
-      lbCounter.textContent = `${currentIndex + 1} / ${photos.length}`;
-      lbImg.style.opacity = '1';
-    }, 180);
-  }
-
-  document.querySelectorAll('.photo-item').forEach(item => {
-    const idx = parseInt(item.dataset.index, 10);
-    item.addEventListener('click', () => openLightbox(idx));
-    item.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openLightbox(idx);
-      }
-    });
+  items.forEach(it => {
+    it.addEventListener('click', () => openLb(it));
+    it.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(it); } });
   });
-
-  if (lbClose) lbClose.addEventListener('click', closeLightbox);
-  if (lbBackdrop) lbBackdrop.addEventListener('click', closeLightbox);
-  if (lbPrev) lbPrev.addEventListener('click', () => navigate(-1));
-  if (lbNext) lbNext.addEventListener('click', () => navigate(1));
-
+  $('#lightbox-close').addEventListener('click', closeLb);
+  $('#lightbox-backdrop').addEventListener('click', closeLb);
+  $('#lightbox-prev').addEventListener('click', () => setPhoto(cur - 1, true));
+  $('#lightbox-next').addEventListener('click', () => setPhoto(cur + 1, true));
+  lbImg.addEventListener('click', () => setPhoto(cur + 1, true));
   document.addEventListener('keydown', e => {
-    if (!isOpen) return;
-    if (e.key === 'Escape') closeLightbox();
-    if (e.key === 'ArrowLeft') navigate(-1);
-    if (e.key === 'ArrowRight') navigate(1);
+    if (!open) return;
+    if (e.key === 'Escape') closeLb();
+    else if (e.key === 'ArrowLeft') setPhoto(cur - 1, true);
+    else if (e.key === 'ArrowRight') setPhoto(cur + 1, true);
   });
-
-  // Touch swipe
-  let touchStartX = 0;
-  lightbox.addEventListener('touchstart', e => {
-    touchStartX = e.touches[0].clientX;
-  }, { passive: true });
-  lightbox.addEventListener('touchend', e => {
-    const diff = touchStartX - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) navigate(diff > 0 ? 1 : -1);
+  let tx = 0, ty = 0;
+  lb.addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+  lb.addEventListener('touchend', e => {
+    const dx = tx - e.changedTouches[0].clientX, dy = ty - e.changedTouches[0].clientY;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) setPhoto(cur + (dx > 0 ? 1 : -1), true);
+    else if (dy < -90 && Math.abs(dy) > Math.abs(dx)) closeLb();
   }, { passive: true });
 
+  // deep link
+  const hash = location.hash.slice(1);
+  const target = hash && items.find(i => i.dataset.slug === hash);
+  if (target) { target.classList.add('in'); openLb(target); }
+  onScroll();
 })();

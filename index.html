@@ -4,45 +4,43 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>kintsukuroi — Photography</title>
-  <meta name="description" content="Photography portfolio — a photographic diary. Based in Maribor, Slovenia.">
+  <meta name="description" content="Photography portfolio of kintsukuroi — a photographic diary. Based in Maribor, Slovenia.">
+  <meta name="theme-color" content="#0b0a09">
   <meta property="og:title" content="kintsukuroi — Photography">
-  <meta property="og:description" content="Photography portfolio — a photographic diary. Based in Maribor, Slovenia.">
+  <meta property="og:description" content="The art of finding beauty in the broken, the half-lit, and the in-between.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kintsukuroi.art/">
+  <meta property="og:image" content="https://kintsukuroi.art/photos/street.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0a09'/%3E%3Cpath d='M9 6v20M9 16l9-10M9 16l9 10' stroke='%23ece7df' stroke-width='1.6' fill='none'/%3E%3Cpath d='M22 26l4-8-3-5 5-7' stroke='%23c9a85c' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap" rel="stylesheet">
   <link href="https://api.fontshare.com/v2/css?f[]=switzer@300,400,500&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
 
-  <!-- HEADER -->
   <header class="header" id="header">
     <nav class="nav-inner">
-      <a href="#" class="logo" aria-label="kintsukuroi photography">
-        <svg viewBox="0 0 120 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="120" height="36">
-          <line x1="8" y1="6" x2="8" y2="30" stroke="currentColor" stroke-width="1.2"/>
-          <line x1="8" y1="18" x2="18" y2="6" stroke="currentColor" stroke-width="1.2"/>
-          <line x1="8" y1="18" x2="18" y2="30" stroke="currentColor" stroke-width="1.2"/>
-          <path d="M24 30 L29 20 L26 14 L32 6" stroke="#b89a5a" stroke-width="0.8" stroke-linecap="round"/>
-          <circle cx="32" cy="5.5" r="1.5" fill="#b89a5a"/>
+      <a href="#top" class="logo" aria-label="kintsukuroi — home">
+        <svg viewBox="0 0 40 36" width="34" height="31" fill="none" aria-hidden="true">
+          <path d="M8 5v26M8 18 20 5M8 18l12 13" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M25 31l5-10-4-6 6-9" stroke="var(--gold)" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="32" cy="5" r="1.7" fill="var(--gold)"/>
         </svg>
+        <span class="logo-word">kintsukuroi</span>
       </a>
       <div class="nav-links">
         <a href="#gallery" class="nav-link">Work</a>
         <a href="#about" class="nav-link">About</a>
         <a href="#contact" class="nav-link">Contact</a>
       </div>
-      <button class="theme-toggle" data-theme-toggle aria-label="Switch to light mode">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
-      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span>
-      </button>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode"></button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </nav>
     <div class="mobile-nav" id="mobile-nav" aria-hidden="true">
       <a href="#gallery" class="mobile-nav-link">Work</a>
@@ -51,216 +49,208 @@
     </div>
   </header>
 
+  <main id="top">
   <!-- HERO -->
   <section class="hero" id="hero">
+    <div class="slides" id="slides" aria-hidden="true">
+    <div class="slide active" data-title="Street" style="background-image:url(photos/street.webp)"></div>
+    <div class="slide" data-title="Slow Grind" style="background-image:url(photos/slow-grind.webp)"></div>
+    <div class="slide" data-title="Follow the Sun" style="background-image:url(photos/follow-the-sun.webp)"></div>
+    <div class="slide" data-title="Silent" style="background-image:url(photos/silent.webp)"></div>
+    </div>
+    <div class="hero-shade"></div>
+    <svg class="hero-crack" viewBox="0 0 1200 800" preserveAspectRatio="none" aria-hidden="true">
+      <path class="crack" d="M-20 610 C 140 590, 210 640, 330 600 S 520 520, 610 560 S 800 640, 905 560 S 1090 470, 1220 500"/>
+      <path class="crack crack-2" d="M610 560 C 625 610, 590 650, 612 720 S 640 790, 630 830"/>
+      <path class="crack crack-3" d="M905 560 C 930 520, 925 470, 960 420"/>
+    </svg>
     <div class="hero-content">
-      <p class="hero-label fade-in">Photography</p>
-      <h1 class="hero-title fade-in">
-        <em>kintsugi</em><br>
-        <span>through the lens</span>
-      </h1>
-      <p class="hero-sub fade-in">The art of finding beauty in the broken, the half-lit, and the in-between.</p>
-      <a href="#gallery" class="hero-cta fade-in">View the work</a>
+      <p class="hero-label rise" style="--d:.2s">Photography · Maribor, Slovenia</p>
+      <h1 class="hero-title rise" style="--d:.4s"><span class="ht-1">kintsukuroi</span></h1>
+      <p class="hero-sub rise" style="--d:.7s">The art of finding beauty in the broken, the half-lit, and the in-between.</p>
+      <a href="#gallery" class="hero-cta rise" style="--d:.95s"><span>View the work</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
     </div>
-    <div class="hero-scroll-hint" aria-hidden="true">
-      <span>scroll</span>
-      <div class="scroll-line"></div>
+    <div class="hero-meta rise" style="--d:1.2s" aria-hidden="true">
+      <span class="hm-no" id="hero-no">01</span><span class="hm-line"></span><span class="hm-title" id="hero-title"></span>
     </div>
+    <div class="hero-scroll-hint" aria-hidden="true"><div class="scroll-line"></div></div>
   </section>
 
   <!-- GALLERY -->
   <section class="gallery-section" id="gallery">
-    <div class="gallery-header">
-      <h2 class="section-title">Selected Work</h2>
-      <p class="section-sub">72 photographs — Maribor &amp; beyond</p>
+    <div class="gallery-header reveal">
+      <div>
+        <p class="eyebrow">Portfolio</p>
+        <h2 class="section-title">Selected <em>Work</em></h2>
+      </div>
+      <div class="gallery-tools">
+        <p class="section-sub"><span id="shown-count">20</span> photographs</p>
+        <div class="filters" role="tablist" aria-label="Filter photographs">
+          <button class="filter active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter" data-filter="mono" role="tab" aria-selected="false">Black &amp; White</button>
+          <button class="filter" data-filter="colour" role="tab" aria-selected="false">Colour</button>
+        </div>
+      </div>
     </div>
+    <div class="grid" id="grid">
+      <figure class="item" data-kind="colour" data-slug="ars-longa" data-full="photos/ars-longa.webp" data-title="Ars Longa" style="--ar:1.0;--avg:#5c2b19" tabindex="0" role="button" aria-label="Open photo: Ars Longa">
+        <span class="ratio"></span>
+        <img src="photos/thumb/ars-longa.webp" width="1000" height="1000" alt="Ars Longa" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">01</span><span class="cap-title">Ars Longa</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="going-up" data-full="photos/going-up.webp" data-title="Going Up" style="--ar:0.667;--avg:#141414" tabindex="0" role="button" aria-label="Open photo: Going Up">
+        <span class="ratio"></span>
+        <img src="photos/thumb/going-up.webp" width="667" height="1000" alt="Going Up" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">02</span><span class="cap-title">Going Up</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="colour" data-slug="center-of-gravity" data-full="photos/center-of-gravity.webp" data-title="Center of Gravity" style="--ar:0.664;--avg:#363744" tabindex="0" role="button" aria-label="Open photo: Center of Gravity">
+        <span class="ratio"></span>
+        <img src="photos/thumb/center-of-gravity.webp" width="664" height="1000" alt="Center of Gravity" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">03</span><span class="cap-title">Center of Gravity</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="epiphany" data-full="photos/epiphany.webp" data-title="Epiphany" style="--ar:1.4993;--avg:#505050" tabindex="0" role="button" aria-label="Open photo: Epiphany">
+        <span class="ratio"></span>
+        <img src="photos/thumb/epiphany.webp" width="1000" height="667" alt="Epiphany" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">04</span><span class="cap-title">Epiphany</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="kint-sugi" data-full="photos/kint-sugi.webp" data-title="Kint Sugi" style="--ar:0.667;--avg:#757575" tabindex="0" role="button" aria-label="Open photo: Kint Sugi">
+        <span class="ratio"></span>
+        <img src="photos/thumb/kint-sugi.webp" width="667" height="1000" alt="Kint Sugi" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">05</span><span class="cap-title">Kint Sugi</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="colour" data-slug="hold-on-to-yourself" data-full="photos/hold-on-to-yourself.webp" data-title="Hold On to Yourself" style="--ar:0.604;--avg:#34251e" tabindex="0" role="button" aria-label="Open photo: Hold On to Yourself">
+        <span class="ratio"></span>
+        <img src="photos/thumb/hold-on-to-yourself.webp" width="604" height="1000" alt="Hold On to Yourself" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">06</span><span class="cap-title">Hold On to Yourself</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="colour" data-slug="follow-the-sun" data-full="photos/follow-the-sun.webp" data-title="Follow the Sun" style="--ar:1.4993;--avg:#bb9e96" tabindex="0" role="button" aria-label="Open photo: Follow the Sun">
+        <span class="ratio"></span>
+        <img src="photos/thumb/follow-the-sun.webp" width="1000" height="667" alt="Follow the Sun" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">07</span><span class="cap-title">Follow the Sun</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="silent" data-full="photos/silent.webp" data-title="Silent" style="--ar:1.4993;--avg:#1c1c1c" tabindex="0" role="button" aria-label="Open photo: Silent">
+        <span class="ratio"></span>
+        <img src="photos/thumb/silent.webp" width="1000" height="667" alt="Silent" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">08</span><span class="cap-title">Silent</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="colour" data-slug="timing-is-everything" data-full="photos/timing-is-everything.webp" data-title="Timing Is Everything" style="--ar:1.5649;--avg:#758183" tabindex="0" role="button" aria-label="Open photo: Timing Is Everything">
+        <span class="ratio"></span>
+        <img src="photos/thumb/timing-is-everything.webp" width="1000" height="639" alt="Timing Is Everything" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">09</span><span class="cap-title">Timing Is Everything</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="drummer" data-full="photos/drummer.webp" data-title="Drummer" style="--ar:1.4993;--avg:#3a3a3a" tabindex="0" role="button" aria-label="Open photo: Drummer">
+        <span class="ratio"></span>
+        <img src="photos/thumb/drummer.webp" width="1000" height="667" alt="Drummer" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">10</span><span class="cap-title">Drummer</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="colour" data-slug="frozen-in-time" data-full="photos/frozen-in-time.webp" data-title="Frozen in Time" style="--ar:0.667;--avg:#b2b3b9" tabindex="0" role="button" aria-label="Open photo: Frozen in Time">
+        <span class="ratio"></span>
+        <img src="photos/thumb/frozen-in-time.webp" width="667" height="1000" alt="Frozen in Time" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">11</span><span class="cap-title">Frozen in Time</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="hello-stranger" data-full="photos/hello-stranger.webp" data-title="Hello Stranger" style="--ar:1.5106;--avg:#424242" tabindex="0" role="button" aria-label="Open photo: Hello Stranger">
+        <span class="ratio"></span>
+        <img src="photos/thumb/hello-stranger.webp" width="500" height="331" alt="Hello Stranger" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">12</span><span class="cap-title">Hello Stranger</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="genocide-memorial-berlin" data-full="photos/genocide-memorial-berlin.webp" data-title="Genocide Memorial — Berlin" style="--ar:1.1066;--avg:#282828" tabindex="0" role="button" aria-label="Open photo: Genocide Memorial — Berlin">
+        <span class="ratio"></span>
+        <img src="photos/thumb/genocide-memorial-berlin.webp" width="841" height="760" alt="Genocide Memorial — Berlin" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">13</span><span class="cap-title">Genocide Memorial — Berlin</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="colour" data-slug="dida" data-full="photos/dida.webp" data-title="Dida" style="--ar:1.4993;--avg:#5e625e" tabindex="0" role="button" aria-label="Open photo: Dida">
+        <span class="ratio"></span>
+        <img src="photos/thumb/dida.webp" width="1000" height="667" alt="Dida" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">14</span><span class="cap-title">Dida</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="out-of-the-comfort-zone" data-full="photos/out-of-the-comfort-zone.webp" data-title="Out of the Comfort Zone" style="--ar:1.6;--avg:#555555" tabindex="0" role="button" aria-label="Open photo: Out of the Comfort Zone">
+        <span class="ratio"></span>
+        <img src="photos/thumb/out-of-the-comfort-zone.webp" width="1000" height="625" alt="Out of the Comfort Zone" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">15</span><span class="cap-title">Out of the Comfort Zone</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="dead-skin" data-full="photos/dead-skin.webp" data-title="Dead Skin" style="--ar:1.4993;--avg:#1d1d1d" tabindex="0" role="button" aria-label="Open photo: Dead Skin">
+        <span class="ratio"></span>
+        <img src="photos/thumb/dead-skin.webp" width="1000" height="667" alt="Dead Skin" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">16</span><span class="cap-title">Dead Skin</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="topographie-des-terrors" data-full="photos/topographie-des-terrors.webp" data-title="Topographie des Terrors" style="--ar:1.4993;--avg:#4b4b4b" tabindex="0" role="button" aria-label="Open photo: Topographie des Terrors">
+        <span class="ratio"></span>
+        <img src="photos/thumb/topographie-des-terrors.webp" width="1000" height="667" alt="Topographie des Terrors" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">17</span><span class="cap-title">Topographie des Terrors</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="solitude" data-full="photos/solitude.webp" data-title="Solitude" style="--ar:1.4993;--avg:#0d0d0d" tabindex="0" role="button" aria-label="Open photo: Solitude">
+        <span class="ratio"></span>
+        <img src="photos/thumb/solitude.webp" width="1000" height="667" alt="Solitude" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">18</span><span class="cap-title">Solitude</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="mono" data-slug="slow-grind" data-full="photos/slow-grind.webp" data-title="Slow Grind" style="--ar:1.4993;--avg:#3a3a3a" tabindex="0" role="button" aria-label="Open photo: Slow Grind">
+        <span class="ratio"></span>
+        <img src="photos/thumb/slow-grind.webp" width="1000" height="667" alt="Slow Grind" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">19</span><span class="cap-title">Slow Grind</span></figcaption>
+      </figure>
+      <figure class="item" data-kind="colour" data-slug="street" data-full="photos/street.webp" data-title="Street" style="--ar:1.4993;--avg:#39281d" tabindex="0" role="button" aria-label="Open photo: Street">
+        <span class="ratio"></span>
+        <img src="photos/thumb/street.webp" width="1000" height="667" alt="Street" loading="lazy" decoding="async">
+        <figcaption><span class="cap-no">20</span><span class="cap-title">Street</span></figcaption>
+      </figure>
+    </div>
+  </section>
 
-    <!-- Chapter I -->
-    <div class="chapter-label"><span>I — Identity</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="0" tabindex="0" role="button" aria-label="Open photo: Kint Sugi"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Kint%20Sugi.jpg" alt="Kint Sugi" loading="lazy"><div class="photo-overlay"><span class="photo-title">Kint Sugi</span></div></div></div>
-      <div class="photo-item" data-index="1" tabindex="0" role="button" aria-label="Open photo: Know Thyself"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Know%20thyself.jpg" alt="Know Thyself" loading="lazy"><div class="photo-overlay"><span class="photo-title">Know Thyself</span></div></div></div>
-      <div class="photo-item" data-index="2" tabindex="0" role="button" aria-label="Open photo: Inner World"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Inner%20world.jpeg" alt="Inner World" loading="lazy"><div class="photo-overlay"><span class="photo-title">Inner World</span></div></div></div>
-      <div class="photo-item" data-index="3" tabindex="0" role="button" aria-label="Open photo: Epiphany"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Epiphany.jpg" alt="Epiphany" loading="lazy"><div class="photo-overlay"><span class="photo-title">Epiphany</span></div></div></div>
-      <div class="photo-item" data-index="4" tabindex="0" role="button" aria-label="Open photo: Ars Longa"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Ars%20Longa.jpg" alt="Ars Longa" loading="lazy"><div class="photo-overlay"><span class="photo-title">Ars Longa</span></div></div></div>
-      <div class="photo-item" data-index="5" tabindex="0" role="button" aria-label="Open photo: Memento Mori"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Memento%20Mori.jpg" alt="Memento Mori" loading="lazy"><div class="photo-overlay"><span class="photo-title">Memento Mori</span></div></div></div>
-    </div>
-
-    <!-- Chapter II -->
-    <div class="chapter-label"><span>II — Light</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="6" tabindex="0" role="button" aria-label="Open photo: Illuminate"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Illuminate.jpg" alt="Illuminate" loading="lazy"><div class="photo-overlay"><span class="photo-title">Illuminate</span></div></div></div>
-      <div class="photo-item" data-index="7" tabindex="0" role="button" aria-label="Open photo: Follow the Sun"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Follow%20the%20sun.JPG" alt="Follow the Sun" loading="lazy"><div class="photo-overlay"><span class="photo-title">Follow the Sun</span></div></div></div>
-      <div class="photo-item" data-index="8" tabindex="0" role="button" aria-label="Open photo: Time for Lights"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Time%20for%20lights.jpg" alt="Time for Lights" loading="lazy"><div class="photo-overlay"><span class="photo-title">Time for Lights</span></div></div></div>
-      <div class="photo-item" data-index="9" tabindex="0" role="button" aria-label="Open photo: Glimpse"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Glimpse.jpg" alt="Glimpse" loading="lazy"><div class="photo-overlay"><span class="photo-title">Glimpse</span></div></div></div>
-      <div class="photo-item" data-index="10" tabindex="0" role="button" aria-label="Open photo: Beautiful Edge"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Beautiful%20edge.jpg" alt="Beautiful Edge" loading="lazy"><div class="photo-overlay"><span class="photo-title">Beautiful Edge</span></div></div></div>
-      <div class="photo-item" data-index="11" tabindex="0" role="button" aria-label="Open photo: Phoenix"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Phoenix.JPG" alt="Phoenix" loading="lazy"><div class="photo-overlay"><span class="photo-title">Phoenix</span></div></div></div>
-    </div>
-
-    <!-- Chapter III -->
-    <div class="chapter-label"><span>III — Connection</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="12" tabindex="0" role="button" aria-label="Open photo: Embrace"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Embrace.jpg" alt="Embrace" loading="lazy"><div class="photo-overlay"><span class="photo-title">Embrace</span></div></div></div>
-      <div class="photo-item" data-index="13" tabindex="0" role="button" aria-label="Open photo: Just Us"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Just%20us.jpg" alt="Just Us" loading="lazy"><div class="photo-overlay"><span class="photo-title">Just Us</span></div></div></div>
-      <div class="photo-item" data-index="14" tabindex="0" role="button" aria-label="Open photo: Hello Stranger"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Hello%20stranger.jpg" alt="Hello Stranger" loading="lazy"><div class="photo-overlay"><span class="photo-title">Hello Stranger</span></div></div></div>
-      <div class="photo-item" data-index="15" tabindex="0" role="button" aria-label="Open photo: Nuria Godvera"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Nuria%20Godvera.jpeg" alt="Nuria Godvera" loading="lazy"><div class="photo-overlay"><span class="photo-title">Nuria Godvera</span></div></div></div>
-      <div class="photo-item" data-index="16" tabindex="0" role="button" aria-label="Open photo: Michelle"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Michelle.jpg" alt="Michelle" loading="lazy"><div class="photo-overlay"><span class="photo-title">Michelle</span></div></div></div>
-      <div class="photo-item" data-index="17" tabindex="0" role="button" aria-label="Open photo: Bike Polo — Charmed"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Bike%20Polo%20-%20Charmed.jpg" alt="Bike Polo — Charmed" loading="lazy"><div class="photo-overlay"><span class="photo-title">Bike Polo — Charmed</span></div></div></div>
-    </div>
-
-    <!-- Chapter IV -->
-    <div class="chapter-label"><span>IV — Solitude</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="18" tabindex="0" role="button" aria-label="Open photo: Solitude"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Solitude.jpeg" alt="Solitude" loading="lazy"><div class="photo-overlay"><span class="photo-title">Solitude</span></div></div></div>
-      <div class="photo-item" data-index="19" tabindex="0" role="button" aria-label="Open photo: Silent"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/silent.jpg" alt="Silent" loading="lazy"><div class="photo-overlay"><span class="photo-title">Silent</span></div></div></div>
-      <div class="photo-item" data-index="20" tabindex="0" role="button" aria-label="Open photo: Dark Corners"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Dark%20corners.jpg" alt="Dark Corners" loading="lazy"><div class="photo-overlay"><span class="photo-title">Dark Corners</span></div></div></div>
-      <div class="photo-item" data-index="21" tabindex="0" role="button" aria-label="Open photo: In Between"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/In%20between.jpg" alt="In Between" loading="lazy"><div class="photo-overlay"><span class="photo-title">In Between</span></div></div></div>
-      <div class="photo-item" data-index="22" tabindex="0" role="button" aria-label="Open photo: Dida"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Dida.jpg" alt="Dida" loading="lazy"><div class="photo-overlay"><span class="photo-title">Dida</span></div></div></div>
-      <div class="photo-item" data-index="23" tabindex="0" role="button" aria-label="Open photo: Wisdom"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Wisdom.jpg" alt="Wisdom" loading="lazy"><div class="photo-overlay"><span class="photo-title">Wisdom</span></div></div></div>
-    </div>
-
-    <!-- Chapter V -->
-    <div class="chapter-label"><span>V — Body & Existence</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="24" tabindex="0" role="button" aria-label="Open photo: Dead Skin"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Dead%20skin.jpg" alt="Dead Skin" loading="lazy"><div class="photo-overlay"><span class="photo-title">Dead Skin</span></div></div></div>
-      <div class="photo-item" data-index="25" tabindex="0" role="button" aria-label="Open photo: Hold On to Yourself"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Hold%20on%20to%20yourself.jpeg" alt="Hold On to Yourself" loading="lazy"><div class="photo-overlay"><span class="photo-title">Hold On to Yourself</span></div></div></div>
-      <div class="photo-item" data-index="26" tabindex="0" role="button" aria-label="Open photo: Burnout"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Burnout.jpeg" alt="Burnout" loading="lazy"><div class="photo-overlay"><span class="photo-title">Burnout</span></div></div></div>
-      <div class="photo-item" data-index="27" tabindex="0" role="button" aria-label="Open photo: Out of the Comfort Zone"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Out%20of%20the%20comfort%20zone.jpg" alt="Out of the Comfort Zone" loading="lazy"><div class="photo-overlay"><span class="photo-title">Out of the Comfort Zone</span></div></div></div>
-      <div class="photo-item" data-index="28" tabindex="0" role="button" aria-label="Open photo: Ambition"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Ambition.jpg" alt="Ambition" loading="lazy"><div class="photo-overlay"><span class="photo-title">Ambition</span></div></div></div>
-      <div class="photo-item" data-index="29" tabindex="0" role="button" aria-label="Open photo: Beauty"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Beauty.jpg" alt="Beauty" loading="lazy"><div class="photo-overlay"><span class="photo-title">Beauty</span></div></div></div>
-      <div class="photo-item" data-index="30" tabindex="0" role="button" aria-label="Open photo: Your Path"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Your%20Path.jpeg" alt="Your Path" loading="lazy"><div class="photo-overlay"><span class="photo-title">Your Path</span></div></div></div>
-    </div>
-
-    <!-- Chapter VI -->
-    <div class="chapter-label"><span>VI — Sound & Rhythm</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="31" tabindex="0" role="button" aria-label="Open photo: Drummer"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Drummer.JPG" alt="Drummer" loading="lazy"><div class="photo-overlay"><span class="photo-title">Drummer</span></div></div></div>
-      <div class="photo-item" data-index="32" tabindex="0" role="button" aria-label="Open photo: Sleeping Piano"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Sleeping%20piano.jpg" alt="Sleeping Piano" loading="lazy"><div class="photo-overlay"><span class="photo-title">Sleeping Piano</span></div></div></div>
-      <div class="photo-item" data-index="33" tabindex="0" role="button" aria-label="Open photo: Strings of Sanity"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Strings%20of%20sanity.jpg" alt="Strings of Sanity" loading="lazy"><div class="photo-overlay"><span class="photo-title">Strings of Sanity</span></div></div></div>
-      <div class="photo-item" data-index="34" tabindex="0" role="button" aria-label="Open photo: Rocket Man"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Rocket%20Man.jpeg" alt="Rocket Man" loading="lazy"><div class="photo-overlay"><span class="photo-title">Rocket Man</span></div></div></div>
-      <div class="photo-item" data-index="35" tabindex="0" role="button" aria-label="Open photo: Furaj Bajk"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Furaj%20Bajk.JPG" alt="Furaj Bajk" loading="lazy"><div class="photo-overlay"><span class="photo-title">Furaj Bajk</span></div></div></div>
-    </div>
-
-    <!-- Chapter VII -->
-    <div class="chapter-label"><span>VII — City & Street</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="36" tabindex="0" role="button" aria-label="Open photo: Street"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Street.JPG" alt="Street" loading="lazy"><div class="photo-overlay"><span class="photo-title">Street</span></div></div></div>
-      <div class="photo-item" data-index="37" tabindex="0" role="button" aria-label="Open photo: Maribor — Lent in Winter"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Maribor%20-%20Lent%20in%20winter.jpg" alt="Maribor — Lent in Winter" loading="lazy"><div class="photo-overlay"><span class="photo-title">Maribor — Lent in Winter</span></div></div></div>
-      <div class="photo-item" data-index="38" tabindex="0" role="button" aria-label="Open photo: On the Go"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/On%20the%20go.JPG" alt="On the Go" loading="lazy"><div class="photo-overlay"><span class="photo-title">On the Go</span></div></div></div>
-      <div class="photo-item" data-index="39" tabindex="0" role="button" aria-label="Open photo: Slow Grind"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Slow%20grind.jpg" alt="Slow Grind" loading="lazy"><div class="photo-overlay"><span class="photo-title">Slow Grind</span></div></div></div>
-      <div class="photo-item" data-index="40" tabindex="0" role="button" aria-label="Open photo: Festina Lente"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Festina%20Lente.JPG" alt="Festina Lente" loading="lazy"><div class="photo-overlay"><span class="photo-title">Festina Lente</span></div></div></div>
-      <div class="photo-item" data-index="41" tabindex="0" role="button" aria-label="Open photo: Lindau"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Lindau.jpg" alt="Lindau" loading="lazy"><div class="photo-overlay"><span class="photo-title">Lindau</span></div></div></div>
-      <div class="photo-item" data-index="42" tabindex="0" role="button" aria-label="Open photo: Neue Wache"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Neue%20Wache.jpeg" alt="Neue Wache" loading="lazy"><div class="photo-overlay"><span class="photo-title">Neue Wache</span></div></div></div>
-      <div class="photo-item" data-index="43" tabindex="0" role="button" aria-label="Open photo: Notausgang"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Notausgang.jpeg" alt="Notausgang" loading="lazy"><div class="photo-overlay"><span class="photo-title">Notausgang</span></div></div></div>
-      <div class="photo-item" data-index="44" tabindex="0" role="button" aria-label="Open photo: Topographie des Terrors"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Topographie%20des%20Terrors.jpeg" alt="Topographie des Terrors" loading="lazy"><div class="photo-overlay"><span class="photo-title">Topographie des Terrors</span></div></div></div>
-      <div class="photo-item" data-index="45" tabindex="0" role="button" aria-label="Open photo: Genocide Memorial — Berlin"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Genocide%20memorial%20-%20Berlin.jpeg" alt="Genocide Memorial — Berlin" loading="lazy"><div class="photo-overlay"><span class="photo-title">Genocide Memorial — Berlin</span></div></div></div>
-      <div class="photo-item" data-index="46" tabindex="0" role="button" aria-label="Open photo: Structure"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Structure.jpg" alt="Structure" loading="lazy"><div class="photo-overlay"><span class="photo-title">Structure</span></div></div></div>
-      <div class="photo-item" data-index="47" tabindex="0" role="button" aria-label="Open photo: Compass"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Compass.jpg" alt="Compass" loading="lazy"><div class="photo-overlay"><span class="photo-title">Compass</span></div></div></div>
-      <div class="photo-item" data-index="48" tabindex="0" role="button" aria-label="Open photo: Discipulus"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Discipulus.jpeg" alt="Discipulus" loading="lazy"><div class="photo-overlay"><span class="photo-title">Discipulus</span></div></div></div>
-    </div>
-
-    <!-- Chapter VIII -->
-    <div class="chapter-label"><span>VIII — Nature & Space</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="49" tabindex="0" role="button" aria-label="Open photo: Portal"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Portal.jpg" alt="Portal" loading="lazy"><div class="photo-overlay"><span class="photo-title">Portal</span></div></div></div>
-      <div class="photo-item" data-index="50" tabindex="0" role="button" aria-label="Open photo: Frozen in Time"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Frozen%20in%20time.jpg" alt="Frozen in Time" loading="lazy"><div class="photo-overlay"><span class="photo-title">Frozen in Time</span></div></div></div>
-      <div class="photo-item" data-index="51" tabindex="0" role="button" aria-label="Open photo: Center of Gravity"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Center%20of%20gravity.jpg" alt="Center of Gravity" loading="lazy"><div class="photo-overlay"><span class="photo-title">Center of Gravity</span></div></div></div>
-      <div class="photo-item" data-index="52" tabindex="0" role="button" aria-label="Open photo: Going Up"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Going%20up.jpg" alt="Going Up" loading="lazy"><div class="photo-overlay"><span class="photo-title">Going Up</span></div></div></div>
-    </div>
-
-    <!-- Chapter IX -->
-    <div class="chapter-label"><span>IX — Objects & Machines</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="53" tabindex="0" role="button" aria-label="Open photo: Mustang"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Mustang.jpg" alt="Mustang" loading="lazy"><div class="photo-overlay"><span class="photo-title">Mustang</span></div></div></div>
-      <div class="photo-item" data-index="54" tabindex="0" role="button" aria-label="Open photo: NSB"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/NSB.jpg" alt="NSB" loading="lazy"><div class="photo-overlay"><span class="photo-title">NSB</span></div></div></div>
-      <div class="photo-item" data-index="55" tabindex="0" role="button" aria-label="Open photo: Mesh"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Mesh.jpg" alt="Mesh" loading="lazy"><div class="photo-overlay"><span class="photo-title">Mesh</span></div></div></div>
-      <div class="photo-item" data-index="56" tabindex="0" role="button" aria-label="Open photo: Desceptor"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Desceptor.jpg" alt="Desceptor" loading="lazy"><div class="photo-overlay"><span class="photo-title">Desceptor</span></div></div></div>
-    </div>
-
-    <!-- Chapter X -->
-    <div class="chapter-label"><span>X — Power & Freedom</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="57" tabindex="0" role="button" aria-label="Open photo: Power of Freedom"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Power%20of%20freedom.jpg" alt="Power of Freedom" loading="lazy"><div class="photo-overlay"><span class="photo-title">Power of Freedom</span></div></div></div>
-      <div class="photo-item" data-index="58" tabindex="0" role="button" aria-label="Open photo: Strive"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Strive.jpg" alt="Strive" loading="lazy"><div class="photo-overlay"><span class="photo-title">Strive</span></div></div></div>
-      <div class="photo-item" data-index="59" tabindex="0" role="button" aria-label="Open photo: Carpe Diem"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Carpe%20diem.jpg" alt="Carpe Diem" loading="lazy"><div class="photo-overlay"><span class="photo-title">Carpe Diem</span></div></div></div>
-      <div class="photo-item" data-index="60" tabindex="0" role="button" aria-label="Open photo: Lucky Shot"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Lucky%20shot.jpg" alt="Lucky Shot" loading="lazy"><div class="photo-overlay"><span class="photo-title">Lucky Shot</span></div></div></div>
-      <div class="photo-item" data-index="61" tabindex="0" role="button" aria-label="Open photo: Victory"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Victory.JPG" alt="Victory" loading="lazy"><div class="photo-overlay"><span class="photo-title">Victory</span></div></div></div>
-    </div>
-
-    <!-- Chapter XI -->
-    <div class="chapter-label"><span>XI — Loss & Letting Go</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="62" tabindex="0" role="button" aria-label="Open photo: Missing Piece"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Missing%20piece.jpg" alt="Missing Piece" loading="lazy"><div class="photo-overlay"><span class="photo-title">Missing Piece</span></div></div></div>
-      <div class="photo-item" data-index="63" tabindex="0" role="button" aria-label="Open photo: Let Go"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Let%20go.jpg" alt="Let Go" loading="lazy"><div class="photo-overlay"><span class="photo-title">Let Go</span></div></div></div>
-      <div class="photo-item" data-index="64" tabindex="0" role="button" aria-label="Open photo: Bureaucracy"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Bureaucracy.jpg" alt="Bureaucracy" loading="lazy"><div class="photo-overlay"><span class="photo-title">Bureaucracy</span></div></div></div>
-      <div class="photo-item" data-index="65" tabindex="0" role="button" aria-label="Open photo: Medo"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Medo.jpg" alt="Medo" loading="lazy"><div class="photo-overlay"><span class="photo-title">Medo</span></div></div></div>
-      <div class="photo-item" data-index="66" tabindex="0" role="button" aria-label="Open photo: Final Line of a Chapter"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Final%20line%20of%20a%20chapter.jpg" alt="Final Line of a Chapter" loading="lazy"><div class="photo-overlay"><span class="photo-title">Final Line of a Chapter</span></div></div></div>
-    </div>
-
-    <!-- Chapter XII -->
-    <div class="chapter-label"><span>XII — Time</span></div>
-    <div class="masonry-grid">
-      <div class="photo-item" data-index="67" tabindex="0" role="button" aria-label="Open photo: Set Your Life on Fire"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Set%20your%20life%20on%20fire.%20Seek%20those%20who%20fan%20your%20flames.jpg" alt="Set Your Life on Fire" loading="lazy"><div class="photo-overlay"><span class="photo-title">Set Your Life on Fire</span></div></div></div>
-      <div class="photo-item" data-index="68" tabindex="0" role="button" aria-label="Open photo: The Time Is Now"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/The%20time%20is%20now.jpg" alt="The Time Is Now" loading="lazy"><div class="photo-overlay"><span class="photo-title">The Time Is Now</span></div></div></div>
-      <div class="photo-item" data-index="69" tabindex="0" role="button" aria-label="Open photo: Timing Is Everything"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Timing%20is%20everything.jpg" alt="Timing Is Everything" loading="lazy"><div class="photo-overlay"><span class="photo-title">Timing Is Everything</span></div></div></div>
-      <div class="photo-item" data-index="70" tabindex="0" role="button" aria-label="Open photo: When the Rich Wage War…"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/When%20the%20rich%20wage%20war%20it's%20the%20poor%20who%20die.jpg" alt="When the Rich Wage War…" loading="lazy"><div class="photo-overlay"><span class="photo-title">When the Rich Wage War…</span></div></div></div>
-      <div class="photo-item" data-index="71" tabindex="0" role="button" aria-label="Open photo: Valentina"><div class="photo-wrap"><img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Valentina.jpg" alt="Valentina" loading="lazy"><div class="photo-overlay"><span class="photo-title">Valentina</span></div></div></div>
-    </div>
+  <!-- QUOTE -->
+  <section class="quote-section reveal">
+    <svg class="quote-crack" viewBox="0 0 200 20" aria-hidden="true"><path d="M0 10 C 30 2, 50 18, 80 10 S 130 2, 160 10 S 190 14, 200 8"/></svg>
+    <blockquote>
+      <p>Kintsugi mends broken pottery with gold, so the break becomes part of the story.</p>
+      <footer>My photographs are made the same way.</footer>
+    </blockquote>
   </section>
 
   <!-- ABOUT -->
   <section class="about-section" id="about">
     <div class="about-inner">
-      <div class="about-text">
-        <h2 class="section-title">About</h2>
-        <p class="about-body">
-          I am a photographer based in Maribor, Slovenia. I love capturing moments in my life
-          that are somewhat of a photographic diary — only I know the meaning of.
-        </p>
-        <a href="#contact" class="about-link">Get in touch →</a>
+      <div class="about-image-wrap reveal">
+        <img src="photos/kint-sugi.webp" alt="Kint Sugi" class="about-img" loading="lazy" width="1920" height="2880">
+        <span class="about-frame" aria-hidden="true"></span>
       </div>
-      <div class="about-image-wrap">
-        <img src="https://cdn.jsdelivr.net/gh/kintsukuroi814/portfolio@main/Sleeping%20piano.jpg" alt="Sleeping Piano" class="about-img" loading="lazy">
+      <div class="about-text reveal">
+        <p class="eyebrow">About</p>
+        <h2 class="section-title">A photographic <em>diary</em></h2>
+        <p class="about-body">I am a photographer based in Maribor, Slovenia. I love capturing moments from my life that form a photographic diary — only I know the meaning of every frame.</p>
+        <p class="about-body about-body-2">Quiet streets, strangers, music, light at the edge of things. Mostly in black and white, sometimes in colour — always looking for the crack where the gold shows through.</p>
+        <ul class="about-facts">
+          <li><strong>20</strong><span>photographs</span></li>
+          <li><strong>Maribor</strong><span>Slovenia</span></li>
+          <li><strong>B&amp;W</strong><span>and colour</span></li>
+        </ul>
+        <a href="#contact" class="about-link">Get in touch <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section class="contact-section" id="contact">
-    <div class="contact-inner">
-      <h2 class="section-title">Say hello</h2>
+    <div class="contact-inner reveal">
+      <p class="eyebrow">Contact</p>
+      <h2 class="section-title">Say <em>hello</em></h2>
       <p class="contact-sub">For collaborations, prints, or just to talk about photography.</p>
       <a href="mailto:kintsukuroi814@gmail.com" class="contact-email">kintsukuroi814@gmail.com</a>
     </div>
   </section>
+  </main>
 
-  <!-- FOOTER -->
   <footer class="footer">
     <p class="footer-text">© 2026 kintsukuroi — All rights reserved</p>
-    <p class="footer-text footer-credit">Photography by kintsukuroi814</p>
+    <a href="#top" class="footer-text footer-top">Back to top ↑</a>
   </footer>
 
   <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo lightbox" aria-hidden="true">
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true">
     <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-    <div class="lightbox-container">
-      <button class="lightbox-close" id="lightbox-close" aria-label="Close lightbox">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-      <button class="lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"/></svg>
-      </button>
-      <div class="lightbox-img-wrap">
-        <img src="" alt="" id="lightbox-img" class="lightbox-img">
-      </div>
-      <button class="lightbox-next" id="lightbox-next" aria-label="Next photo">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="9 18 15 12 9 6"/></svg>
-      </button>
-      <div class="lightbox-caption">
-        <span id="lightbox-title" class="lightbox-title-text"></span>
-        <span id="lightbox-counter" class="lightbox-counter-text"></span>
-      </div>
-    </div>
+    <button class="lb-btn lightbox-close" id="lightbox-close" aria-label="Close"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+    <button class="lb-btn lightbox-prev" id="lightbox-prev" aria-label="Previous photo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m15 18-6-6 6-6"/></svg></button>
+    <button class="lb-btn lightbox-next" id="lightbox-next" aria-label="Next photo"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m9 18 6-6-6-6"/></svg></button>
+    <div class="lightbox-img-wrap"><img src="" alt="" id="lightbox-img" class="lightbox-img"></div>
+    <div class="lightbox-caption"><span id="lightbox-title" class="lb-title"></span><span id="lightbox-counter" class="lb-counter"></span></div>
   </div>
 
   <script src="main.js"></script>
